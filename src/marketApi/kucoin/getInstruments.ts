@@ -1,27 +1,11 @@
+import { SymbolInfo } from 'kucoin-api'
+
 import { countDigitsAfterDecimal } from '@/helpers/coundDigitsAfterDecimal'
-import { KucoinAPI } from '@/marketApi/kucoin/index'
+import { kucoinSpotClient } from '@/marketApi/kucoin/index'
 import { EMarketDataSources } from '@/marketApi/types'
 import { EMarketInstrumentTypes, InstrumentsList } from '@/models'
 
-export interface KucoinSymbolInfo {
-  symbol: string
-  name: string
-  baseCurrency: string
-  quoteCurrency: string
-  feeCurrency: string
-  market: string
-  baseMinSize: string
-  quoteMinSize: string
-  baseMaxSize: string
-  quoteMaxSize: string
-  baseIncrement: string
-  quoteIncrement: string
-  priceIncrement: string
-  priceLimitRate: string
-  minFunds: string
-  isMarginEnabled: boolean
-  enableTrading: boolean
-}
+export type KucoinSymbolInfo = SymbolInfo
 
 const normalizeItem = (item: KucoinSymbolInfo): InstrumentsList => {
   const { baseCurrency, quoteCurrency, priceIncrement } = item
@@ -44,11 +28,9 @@ const normalizeItem = (item: KucoinSymbolInfo): InstrumentsList => {
 
 export const getInstrumentsKucoin = async (): Promise<InstrumentsList[]> => {
   try {
-    const { data } = await KucoinAPI.rest.Market.Symbols.getSymbolsList()
+    const { data } = await kucoinSpotClient.getSymbols()
 
-    const normalizedInstrumentsArray = (data as KucoinSymbolInfo[]).map(
-      normalizeItem
-    )
+    const normalizedInstrumentsArray = data.map(normalizeItem)
 
     return normalizedInstrumentsArray
   } catch (e) {

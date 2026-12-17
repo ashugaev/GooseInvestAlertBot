@@ -1,17 +1,5 @@
-export const KucoinAPI = require('kucoin-node-sdk')
+import { SpotClient, UnifiedAPIClient } from 'kucoin-api'
 
-const { KUCOIN_API_KEY, KUCOIN_API_PASSPHRASE, KUCOIN_API_SECRET } = process.env
-
-require('dotenv').config()
-
-/** Init Configure */
-KucoinAPI.init({
-  // baseUrl: isDev ? 'https://openapi-sandbox.kucoin.com' : 'https://api.kucoin.com',
-  baseUrl: 'https://api.kucoin.com',
-  apiAuth: {
-    key: KUCOIN_API_KEY,
-    secret: KUCOIN_API_SECRET,
-    passphrase: KUCOIN_API_PASSPHRASE,
-  },
-  authVersion: 2, // KC-API-KEY-VERSION. Notice: for v2 API-KEY, not required for v1 version.
-})
+// Only public market data is read from KuCoin, so no API key is needed
+export const kucoinSpotClient = new SpotClient()
+export const kucoinUnifiedClient = new UnifiedAPIClient()

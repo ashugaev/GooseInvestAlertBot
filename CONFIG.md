@@ -28,7 +28,6 @@ simply disable that data source.
 |----------|----------|
 | `BINANCE_APIKEY`, `BINANCE_APISECRET` | [Binance](https://www.binance.com/en/my/settings/api-management) |
 | `BYBIT_API_KEY`, `BYBIT_API_SECRET` | [Bybit](https://www.bybit.com/app/user/api-management) |
-| `KUCOIN_API_KEY`, `KUCOIN_API_SECRET`, `KUCOIN_API_PASSPHRASE` | [KuCoin](https://www.kucoin.com/account/api) |
 | `LBANK_API_KEY`, `LBANK_API_SECRET` | [LBank](https://www.lbank.com/login.html) |
 
 ## Optional: forex / fiat conversion
